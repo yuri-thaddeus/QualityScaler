@@ -2265,7 +2265,8 @@ class FileWidget(CTkScrollableFrame):
             vram_limiter_val = int(float(str(app_state.selected_VRAM_limiter.get())))
         except Exception:
             vram_limiter_val = 4
-        tiles_res = int(vram_multiplier * vram_limiter_val * 100)
+        # Floor to a multiple of 64: leaves headroom because other apps (Explorer ~1GB, browsers ~0.5GB) reserve VRAM too
+        tiles_res = max(64, (int(vram_multiplier * vram_limiter_val * 100) // 64) * 64)
 
         try:
             in_factor = int(float(str(app_state.selected_input_resize_factor.get()))) / 100
